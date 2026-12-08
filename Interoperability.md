@@ -1,5 +1,97 @@
 # SOCBB Interop Igalia Status Updates
 
+## November 16 - Nov 29 2026 (weeks 47-48)
+
+* **Scope:** Improving standards compliance and resolving interoperability issues across CSS features.
+
+### Summary
+
+This report covers weeks 47-48. Of highlight, the CSS Colors fixes (percentages normalization and parsing any number of colors) and the supporting DevTools change were merged, the SharedWorker connect event data fix and the `importScripts()` MIME type checks were merged, all fixes for the BaseAudioContext suspended state have landed behind an experimental flag with use counter data collected, and the Web IDL `async_sequence<T>` runtime type was merged.
+
+### BaseAudioContext should not skip suspended state upon construction
+- https://crbug.com/40140417
+- All fixes have landed behind the experimental runtime flag (`AudioContextAsyncStateTransitions`)
+  - Use counters:
+    - AudioContextAsyncStateTransitions (https://chromestatus.com/metrics/feature/timeline/popularity/5779): 3.50%
+      - Recorded for every AudioContext that starts. A denominator for the two state-read counters below.
+    - AudioContextAsyncTransitionToRunningStateRead (https://chromestatus.com/metrics/feature/timeline/popularity/5780): 1.05%
+      - Read `AudioContext.state` before the async initial state transition to "running" completes. (read right after `AudioContext` creation)
+      - About 30% (1.05 / 3.50) of pages using AudioContext can get different state when the flag is enabled.
+    - AudioContextAsyncTransitionToSuspendedStateRead (https://chromestatus.com/metrics/feature/timeline/popularity/5781): 0.21%
+      - Read `AudioContext.state` before the state transition to "suspended" completes. (read right after the `AudioContext.suspend()` call)
+      - 6% (0.21 / 3.50) of pages using AudioContext can get different state when the flag is enabled.
+  - Since this is a Web-developer-facing change to existing behavior (https://www.chromium.org/blink/launching-features/#behavior-changes) and the metrics show significant potential impact on existing usages, it would be good to collect developer feedback through a Dev trial before shipping.
+
+### Initialize SharedWorker connect event data attribute to the empty string
+- https://crbug.com/583449815
+- wpt: workers/constructors/SharedWorker/connect-event.html
+- [ Merged ] https://crrev.com/c/8667764
+
+### Check MIME types of `data:`, `blob:` and `filesystem:` URLs in Worker importScripts()
+- https://crbug.com/582540332
+- [ MERGED ] https://crrev.com/c/8754079
+
+### Make `blob` URL opaque when it has non-http/https/file inner scheme
+- https://crbug.com/534847486
+- [ REVIEW ] https://crrev.com/c/8090107
+- Got review comments from reviewer, suggesting alternative approach that keeps the current API usage. Prepared a new patchset that meets the requirements mentioned in the comment.
+
+### Worker/Worklet CSP violations on module tree fetching don't fire securitypolicyviolation event
+- Failures in wpt/content-security-policy/gen/
+- Notify worker/worklet fetch failure after CSP violation event
+  - [ REVIEW ] https://crrev.com/c/8700836
+  - Got review comments from worker owner, suggesting a new approach of adding a barrier for explicit ordering. Preparing a new patchset by following the suggestion.
+
+### Use initiator origin for navigating `javascript:` URL
+- Triaging/Exploring issues
+- wpt: html/browsers/origin/inheritance/javascript-url.html (https://wpt.fyi/results/html/browsers/origin/inheritance/javascript-url.html)
+- Investigating relevant spec, wg issues, and chromium implementation.
+
+### object-fit and object-position on SVG documents in `<object>` and `<embed>`
+- [INTENT TO SHIP] object-fit and object-position apply to SVG documents in `<object>` and `<embed>`
+  - https://crbug.com/41302806
+  - https://chromestatus.com/feature/4886345347629056
+  - https://groups.google.com/a/chromium.org/d/msgid/blink-dev/6ab09c5b.60d96795.386b54.0022.GAE%40google.com
+  - [REVIEW] https://crrev.com/c/8605547 : support out-of-process SVG.
+  - [REVIEW] https://crrev.com/c/8815308 Distinguish SVG natural size from responsive HTML size
+    - Embedding elements do not distinguish SVG natural size from responsive HTML size.
+    - https://issues.chromium.org/issues/585446852
+
+### SVG intrinsic sizing in an image context
+- [INTENT TO SHIP] SVG intrinsic sizing in an image context
+  - Drafting.
+  - https://crbug.com/40898537
+
+### namespaces in `attr()`
+- [BACKLOG] Support namespaces in `attr()`
+  - No recent updates.
+  - https://crrev.com/c/7931006
+
+### Memory issue in CSS Animation Iteration Composite
+- [CLOSED] Memory issue in CSS Animation Iteration Composite
+  - Already fixed.
+  - https://crbug.com/488874620
+
+### CSS Colors interop issues
+- https://issues.chromium.org/issues/407806416
+- Percentages normalization
+  - [ MERGED ] https://crrev.com/c/8773813
+- New parsing logic to accept any number of colors
+  - [ MERGED ] https://crrev.com/c/8797609
+- Changes required in the DevTools
+  - [ MERGED ] https://chromium-review.googlesource.com/c/devtools/devtools-frontend/+/8835669
+- Working on the intent-to-ship
+
+### ReadableStream::from() implementation
+- https://issues.chromium.org/issues/40267032
+- Implementation of the async_sequence type
+  - https://issues.chromium.org/issues/356891478
+  - Add the Web IDL `async_sequence<T>` runtime type
+    - [ MERGED ] https://crrev.com/c/8630828
+  - Blink code generation logic
+    - [ WIP ] https://crrev.com/c/8873116
+
+
 ## November 2 - Nov 15 2026 (weeks 45-46)
 
 * **Scope:** Improving standards compliance and resolving interoperability issues across CSS features.

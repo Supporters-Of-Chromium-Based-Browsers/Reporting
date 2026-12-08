@@ -3,6 +3,57 @@
 **Scope:** Improving the state of web tests in Chromium-based browsers.
 **Spreadsheet:** https://docs.google.com/spreadsheets/d/14Q1zF9KocS-S94JBRbDFl3n7ymAZNMhOoFt3HMOJ9R0/edit?usp=sharing
 
+## November 16 - Nov 29 2026 (weeks 47-48)
+
+This report covers weeks 47-48. Of highlight, several fixes were merged (stale untriaged import expectations, a reference file using Ahem, and skipping view transitions when a new element becomes skipped content), more `fast/` internal tests were removed or migrated to WPT, including `fast/domurl`, `fast/dom/TreeWalker`, `fast/forms/output` and parts of `fast/url`, and more content_shell.filter entries were cleaned up.
+
+### Test Expectations
+
+#### Passing WPTs in untriaged import expectations
+- [Merged] Remove passing WPTs from untriaged import expectations - https://chromium-review.googlesource.com/c/chromium/src/+/8813802
+  - https://crbug.com/40475877
+
+#### filter-cb-abspos-inline-001-ref.html
+- [Merged] Use Ahem in filter-cb-abspos-inline-001-ref.html - https://chromium-review.googlesource.com/c/chromium/src/+/8828368
+  - https://crbug.com/582898059
+
+#### View transitions and skipped content
+- [Merged] Skip view transition when new element becomes skipped content - https://chromium-review.googlesource.com/c/chromium/src/+/8811542
+  - https://crbug.com/582899761
+
+#### Tab stop threshold
+- [Review] Use 0.5ch for the tab stop threshold - https://chromium-review.googlesource.com/c/chromium/src/+/8853852
+  - https://crbug.com/579016027
+
+#### Option accesskey in select with multiple
+- [Review] Only toggle option by accesskey in select with multiple - https://chromium-review.googlesource.com/c/chromium/src/+/8842287
+  - https://crbug.com/579026175
+
+#### Test expectations cleanup
+- [Done] Remove tests with obsolete paths from TestExpectations - https://chromium-review.googlesource.com/c/chromium/src/+/8815327
+
+#### content_shell.filter cleanup
+- [Reverted] Remove semantics tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8813007 - Will remain reverted
+- [Done] Remove FedCM tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8772985
+- [Done] Remove rendering tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8818513
+- [Done] Remove focus tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8814810
+- [Done] Remove The Window Object tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8819367
+- [Done] Remove webappapis tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8818871
+- [Done] Remove svg tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8846125
+- [Done] Remove virtual CSS backgrounds tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8846126
+- [Done] Remove shadow dom tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8845902
+- [Done] Remove css masking clip path tests from content_shell.filter - https://chromium-review.googlesource.com/c/chromium/src/+/8846488
+
+### Internal Tests
+
+#### Internal Tests already covered by WPT (https://crbug.com/485677942)
+- [Merged] Migrate remaining fast/domurl tests to WPT - https://chromium-review.googlesource.com/c/chromium/src/+/8809574
+- [Merged] Remove remaining fast/dom/TreeWalker tests covered by WPT - https://chromium-review.googlesource.com/c/chromium/src/+/8829199
+- [Merged] Migrate fast/forms/output coverage to WPT - https://chromium-review.googlesource.com/c/chromium/src/+/8846263
+- [Merged] Migrate fast/url path, segment, scheme and IDNA tests to WPT - https://chromium-review.googlesource.com/c/chromium/src/+/8854010
+- [WIP] Migrate fast/url host, IP address and port tests to WPT - https://chromium-review.googlesource.com/c/chromium/src/+/8866766
+
+
 ## November 2 - Nov 15 2026 (weeks 45-46)
 
 Hello, this is a report covering weeks 45-46. Of highlight, the fix for the incorrect mix-blend-mode WPT tests and keeping white space after inline boxes in tables were both merged, the `fast/domurl` and `fast/eventsource` internal tests were removed or migrated to WPT, and more TestExpectations and content_shell.filter entries were cleaned up.
