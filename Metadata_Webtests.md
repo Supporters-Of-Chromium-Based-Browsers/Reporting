@@ -1,5 +1,42 @@
 # SOCBB Metadata status updates
 
+## 2026-W48/W49
+
+_Reporting period_: 23 November 2026 – 6 December 2026
+
+### Team Heck B.V.
+
+- Releases: [v3.48.0](https://github.com/web-platform-dx/web-features/releases/tag/v3.48.0), [v3.49.0](https://github.com/web-platform-dx/web-features/releases/tag/v3.49.0)
+
+- Added and revised feature entries:
+  - Add `corner` CSS property (and friends) feature ([#4696](https://github.com/web-platform-dx/web-features/pull/4696))
+  - `corner-shape`: revise description and group ([#4697](https://github.com/web-platform-dx/web-features/pull/4697))
+
+- Backfilled compat keys:
+  - `customized-built-in-elements`: backfill compat keys ([#4699](https://github.com/web-platform-dx/web-features/pull/4699))
+  - `install`: backfill compat keys ([#4698](https://github.com/web-platform-dx/web-features/pull/4698))
+
+- Infrastructure and tools:
+  - `stats-graph.ts`: increase chart color contrast ([#4692](https://github.com/web-platform-dx/web-features/pull/4692))
+  - Statistics: fix missing headings in generated reports ([#4693](https://github.com/web-platform-dx/web-features/pull/4693))
+
+- Browser compat data:
+  - Data guidelines: add mini style guide for notes ([#30762](https://github.com/mdn/browser-compat-data/pull/30762))
+  - Chrome 158: more of `<install>` element shipped ([#31336](https://github.com/mdn/browser-compat-data/pull/31336))
+
+- Notable reviews
+  - Add `focus-without-user-activation` permissions policy feature ([#4679](https://github.com/web-platform-dx/web-features/pull/4679)) by @captainbrosset
+  - Remove non-standard inline CSS keys from margin-trim ([#4691](https://github.com/web-platform-dx/web-features/pull/4691)) by @tunetheweb
+  - Add CSS `ident()` function feature ([#4658](https://github.com/web-platform-dx/web-features/pull/4658)) by @nt1m
+  - Add BigInt math feature ([#4711](https://github.com/web-platform-dx/web-features/pull/4711)) by @Elchi3
+  - Updates for Chrome 158 release ([#31245](https://github.com/mdn/browser-compat-data/pull/31245)) by @Elchi3
+  - Add BigInt Math methods ([#31274](https://github.com/mdn/browser-compat-data/pull/31274)) by @Elchi3
+  - Remove list of constraints in getSupportedConstraints ([#31096](https://github.com/mdn/browser-compat-data/pull/31096)) by @Elchi3
+  - Updates for Chrome 160 beta ([#31360](https://github.com/mdn/browser-compat-data/pull/31360)) by @Elchi3
+  - Add overscroll areas (in Chrome behind a flag) ([#31349](https://github.com/mdn/browser-compat-data/pull/31349)) by @Elchi3
+  - Add PerformanceEventTiming.targetSelector ([#31337](https://github.com/mdn/browser-compat-data/pull/31337)) by @Elchi3
+  - Add Bluetooth features which are behind a flag in Chromiums ([#31334](https://github.com/mdn/browser-compat-data/pull/31334)) by @Elchi3
+
 ## 2026-W46/W47
 
 _Reporting period_:  9 November 2026 – 22 November 2026
