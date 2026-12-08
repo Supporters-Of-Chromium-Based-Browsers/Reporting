@@ -1,5 +1,97 @@
 # SOCBB WPT Infra Igalia Status Updates
 
+**Spreadsheet:** https://docs.google.com/spreadsheets/d/14Q1zF9KocS-S94JBRbDFl3n7ymAZNMhOoFt3HMOJ9R0/edit?usp=sharing
+
+## November 16 - Nov 29 2026 (weeks 47-48)
+
+### Summary
+
+This report covers weeks 47-48. Of highlight, the WPT PR exposing `set_viewport()` for page zoom and device pixel ratio testing was merged, the WPT RFC for HDR and wide gamut color reftests was approved, `test_driver.refresh` and the HTML-AAM AT-SPI element tests were merged, and the classic scrollbars Chromium CL and the Notifications API automation CL landed.
+
+#### WPT: Cannot test browser-initiated reload
+- https://issues.chromium.org/issues/568079742
+- [Merged] [testdriver] Add test_driver.refresh - https://github.com/web-platform-tests/wpt/pull/63627
+- [Approved] Navigate with "browser UI" user involvement - #1180 - https://github.com/w3c/webdriver-bidi/pull/1180 (updated, re-approved)
+- [Approved] Allow callers of navigate to get the navigation ID - https://github.com/whatwg/html/pull/13078
+- [In Review] [wdspec] Test that browsingContext.navigate doesn't fire a navigate event - https://github.com/web-platform-tests/wpt/pull/63659
+
+#### WPT: Prevent duplication between HTML-AAM and Core-AAM tests
+- [Fixed] https://issues.chromium.org/issues/574059443
+- [Merged] aamtests: Add HTML-AAM AT-SPI element tests - https://github.com/web-platform-tests/wpt/pull/65050
+- Follow-up for spec issues revealed by above
+  - [In Review] HTML-AAM: map date and datetime-local inputs to ATK_ROLE_DATE_EDITOR - https://github.com/w3c/aria/pull/2991
+  - [Filed] Clarify whether the `datalist` mapping is for the element or its suggestions popup - https://github.com/w3c/html-aam/issues/622
+
+#### WPT: No testdriver.js method for sequential navigation
+- https://issues.chromium.org/issues/578080491
+- Settled initial scope, forward/backward only with focus order as a separate setting
+- Compared the Chromium prototype against Tab on 239 existing focus tests with identical results except one test
+- Proposed adding a WebDriver extension command to HTML (https://github.com/whatwg/html/issues/4151#issuecomment-7020100790), waiting on replies from Mozilla and WebKit
+
+#### WPT: Add ability to test with popup blocker enabled
+- https://issues.chromium.org/issues/576696063
+- Chose a WebDriver Classic command defined in HTML, currently drafting the spec text
+- Gathered evidence for an explainer, found that all three engines already test popup blocking privately
+
+#### WPT: Payment Request API requires mock payments to automate tests
+- https://issues.chromium.org/issues/576696062
+- Background research
+- Drafted a design to automate the manual tests, a test-only payment app plus WebDriver commands for each user action
+
+#### WPT: Web initiated downloads not possible to test for
+- https://issues.chromium.org/issues/570039623
+- [In Review, One Approval] [testdriver] Add test_driver.bidi.browsing_context download events - https://github.com/web-platform-tests/wpt/pull/63999
+
+#### WPT: Spelling and Grammar error tests need WPT infra support
+- https://issues.chromium.org/issues/40288147
+- WebDriver proposal (https://github.com/w3c/webdriver-bidi/issues/1162) is on the December 9th WebDriver meeting agenda
+
+#### Support native find-in-page in WPT
+- https://issues.chromium.org/issues/492228028
+- Moving forward
+  - https://crrev.com/c/8700338 is WIP
+  - The proposal for updates (https://github.com/w3c/webdriver-bidi/issues/1157#issuecomment-6580843713) is still waiting. I added a more concrete proposal with a draft change, and pinged people, but got no response.
+
+#### Installable web apps in WPT
+- https://issues.chromium.org/issues/494012779
+- No progress
+
+#### Make it possible to test classic scrollbars
+- https://issues.chromium.org/issues/570412107
+- https://crrev.com/c/8549633 is landed
+- Changes to testdriver and/or other automation layers are pending
+
+#### Timeouts in aamtests
+- https://issues.chromium.org/issues/565453068
+- No progress but the task is now on other people
+
+#### Automate Notifications API
+- https://issues.chromium.org/issues/576760752
+- Moving forward
+  - https://crrev.com/c/8815926 is landed
+  - https://crrev.com/c/8775914 is on review
+
+#### Automate clicks in tests
+- https://issues.chromium.org/issues/570354842
+- No progress
+  - https://github.com/web-platform-tests/wpt/pull/64033 is still on review
+
+#### WPT reftests for HDR and wide gamut color
+- WPT-side RFC and standardization:
+  - [In Review] WPT RFC PR #242 (https://github.com/web-platform-tests/rfcs/pull/242): Henri Sivonen approved the RFC on Nov 18. The PR remains open.
+
+#### Mock devices for getUserMedia() tests
+- [Merged] [DevTools] Wait for mock camera registration before replying - https://chromium-review.googlesource.com/c/chromium/src/+/8609547
+- [In Progress] Patch 1: Retire capture sources when a virtual camera disconnects.
+  - Updated the capture service to close the old source and its subscriptions before another camera reuses the same ID.
+- [In Progress] Patch 2: Add the experimental CDP command `Browser.removeMockCamera`.
+
+#### Page zoom / device pixel ratio testing
+- [Merged] WPT PR #59265 - https://github.com/web-platform-tests/wpt/pull/59265 : WPT `testharness.js` tests can now use `set_viewport()` to set the viewport size or device pixel ratio (DPR).
+- [In Progress] Drafted two image tests using `set_viewport()`.
+  - One checks that an `<img>` selects the 2x `srcset` candidate at DPR 1.25. The other checks that a 100 × 50 image renders at 100 × 50 CSS pixels at DPR 2.
+
+
 ## November 2 - Nov 15 2026 (weeks 45-46)
 
 **Spreadsheet:** https://docs.google.com/spreadsheets/d/14Q1zF9KocS-S94JBRbDFl3n7ymAZNMhOoFt3HMOJ9R0/edit?usp=sharing
