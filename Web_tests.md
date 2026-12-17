@@ -1,7 +1,7 @@
 # SOCBB WPT Tests Igalia Status Updates
 
 **Scope:** Improving the state of web tests in Chromium-based browsers.
-**Spreadsheet:** https://docs.google.com/spreadsheets/d/14Q1zF9KocS-S94JBRbDFl3n7ymAZNMhOoFt3HMOJ9R0/edit?usp=sharing
+**Spreadsheet:** https://docs.google.com/spreadsheets/d/1rceYcaQiR7n6VOF59emYP1KlnGHZ3QizDlxnH-zaKYI/edit?gid=1808011796#gid=1808011796
 
 ## November 30 - December 13 2026 (weeks 49-50)
 
